@@ -1,0 +1,250 @@
+---
+// About section — avatar, bio, education, contact links
+---
+
+<section id="about" class="section about-section">
+  <div class="container">
+    <p class="section-label">Who I am</p>
+    <div class="about-grid">
+
+      <!-- Avatar column -->
+      <div class="about-avatar-col">
+        <div class="avatar-wrapper">
+          <img
+            src="https://avatars.githubusercontent.com/u/163061447"
+            alt="Profile photo of xxxDKGxxx"
+            class="avatar"
+            width="240"
+            height="240"
+            loading="lazy"
+          />
+          <div class="avatar-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Content column -->
+      <div class="about-content">
+        <h2 class="section-title">About Me</h2>
+
+        <p class="about-bio">
+          <!-- TODO: Replace with your real name and personalise this bio -->
+          I'm a Computer Science student at the
+          <strong>Warsaw University of Technology</strong>
+          (Faculty of Mathematics and Information Science — WUT MINI),
+          passionate about machine learning, software engineering, and
+          systems programming.
+        </p>
+
+        <p class="about-bio" style="margin-top: 1rem;">
+          I've built reinforcement learning agents, audio analysis tools
+          with JUCE, graphics renderers with OpenTK, and various .NET
+          applications — always pushing to write clean, well-tested code
+          across multiple languages and paradigms.
+        </p>
+
+        <!-- Education -->
+        <div class="about-edu">
+          <div class="edu-icon" aria-hidden="true">🎓</div>
+          <div>
+            <div class="edu-institution">Warsaw University of Technology</div>
+            <div class="edu-detail">
+              Faculty of Mathematics and Information Science (MINI) · BSc Computer Science
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact links -->
+        <div class="contact-links">
+          <!-- GitHub -->
+          <a
+            href="https://github.com/xxxDKGxxx"
+            class="contact-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.2 22 16.447 22 12.021 22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            <span>xxxDKGxxx</span>
+          </a>
+
+          <!-- Email -->
+          <a
+            href="mailto:dominikzielinski678@gmail.com"
+            class="contact-link"
+            aria-label="Send email"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>dominikzielinski678@gmail.com</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/dominik-zieli%C5%84ski-b06714399/"
+            class="contact-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background: linear-gradient(
+      180deg,
+      var(--color-bg) 0%,
+      var(--color-surface) 50%,
+      var(--color-bg) 100%
+    );
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  /* Avatar */
+  .about-avatar-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .avatar-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+  }
+
+  .avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-border);
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    opacity: 0.4;
+  }
+
+  /* Content */
+  .about-content .section-title {
+    margin-bottom: var(--space-6);
+  }
+
+  .about-bio {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    max-width: 60ch;
+  }
+
+  .about-bio strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* Education */
+  .about-edu {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    max-width: 500px;
+  }
+
+  .edu-icon {
+    font-size: 1.25rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .edu-institution {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+  }
+
+  .edu-detail {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+
+  /* Contact links */
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-glow);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    .about-avatar-col {
+      justify-content: flex-start;
+    }
+
+    .avatar-wrapper {
+      width: 140px;
+      height: 140px;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+    }
+  }
+</style>

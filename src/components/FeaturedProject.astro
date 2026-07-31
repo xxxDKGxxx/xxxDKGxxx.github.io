@@ -1,0 +1,235 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  tags: string[];
+  url?: string;
+  highlights: string[];
+  language: string;
+  isWip?: boolean;
+  wipLabel?: string;
+}
+
+const { name, description, tags, url, highlights, language, isWip, wipLabel } = Astro.props;
+
+// Map language to CSS class
+const langClass = language.toLowerCase().replace(/[^a-z]/g, '');
+---
+
+<article class="featured-card">
+  <!-- Header row -->
+  <div class="card-header">
+    <div class="card-title-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-icon" aria-hidden="true">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/>
+      </svg>
+      <h3 class="card-name">{name}</h3>
+    </div>
+    <div class="header-badges">
+      {isWip && (
+        <span class="wip-pill">
+          <span class="wip-dot"></span> WIP
+        </span>
+      )}
+      <span class={`lang-badge lang-${langClass}`}>{language}</span>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <p class="card-description">{description}</p>
+
+  <!-- Tags -->
+  <div class="card-tags" role="list" aria-label="Project tags">
+    {tags.map((tag) => (
+      <span class="tag" role="listitem">{tag}</span>
+    ))}
+  </div>
+
+  <!-- Highlights -->
+  <ul class="card-highlights" aria-label="Project highlights">
+    {highlights.map((h) => (
+      <li>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="highlight-icon">
+          <path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        {h}
+      </li>
+    ))}
+  </ul>
+
+  <!-- Footer link / WIP badge -->
+  {url ? (
+    <a
+      href={url}
+      class="card-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${name} on GitHub`}
+    >
+      View on GitHub
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  ) : (
+    <div class="wip-badge">
+      <span class="wip-dot"></span>
+      <span>{wipLabel ?? 'Work in Progress — Thesis @ WUT MINI'}</span>
+    </div>
+  )}
+</article>
+
+<style>
+  .featured-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+
+  .featured-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.12);
+    border-top-color: var(--color-accent);
+  }
+
+  /* Header */
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .header-badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .wip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #f59e0b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .wip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .wip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+    animation: pulse-dot 2s infinite ease-in-out;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .card-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .card-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* Description */
+  .card-description {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  /* Tags */
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* Highlights */
+  .card-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .card-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .highlight-icon {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    margin-top: 2px;
+  }
+
+  /* Footer link */
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: gap var(--transition), color var(--transition);
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .card-link:hover {
+    gap: var(--space-3);
+    color: var(--color-text);
+  }
+</style>

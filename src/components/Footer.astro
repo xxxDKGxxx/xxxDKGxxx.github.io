@@ -1,0 +1,205 @@
+---
+// Footer — contact anchor, icon links, copyright, back-to-top
+---
+
+<footer id="contact" class="site-footer">
+  <div class="container footer-inner">
+
+    <!-- Left: brand + tagline -->
+    <div class="footer-brand">
+      <span class="footer-logo">
+        <span class="logo-bracket">&lt;</span>DKG<span class="logo-bracket">/&gt;</span>
+      </span>
+      <p class="footer-tagline">
+        CS Student · WUT MINI · Building things with code
+      </p>
+    </div>
+
+    <!-- Center: contact links -->
+    <div class="footer-links" role="list" aria-label="Contact links">
+      <!-- GitHub -->
+      <a
+        href="https://github.com/xxxDKGxxx"
+        class="footer-icon-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub profile"
+        role="listitem"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.2 22 16.447 22 12.021 22 6.484 17.522 2 12 2Z"/>
+        </svg>
+      </a>
+
+      <!-- Email -->
+      <a
+        href="mailto:dominikzielinski678@gmail.com"
+        class="footer-icon-link"
+        aria-label="Send email"
+        role="listitem"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </a>
+
+      <!-- LinkedIn -->
+      <a
+        href="https://www.linkedin.com/in/dominik-zieli%C5%84ski-b06714399/"
+        class="footer-icon-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn profile"
+        role="listitem"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Right: back to top -->
+    <a href="#hero" class="back-to-top" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 13V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Top
+    </a>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="copyright">
+        &copy; {new Date().getFullYear()} xxxDKGxxx · Built with
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+        · Deployed on
+        <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-12);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    padding-bottom: var(--space-12);
+  }
+
+  /* Brand */
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer-logo {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .logo-bracket {
+    color: var(--color-accent);
+  }
+
+  .footer-tagline {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  /* Icon links */
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .footer-icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+
+  .footer-icon-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-glow);
+  }
+
+  /* Back to top */
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    transition: all var(--transition);
+  }
+
+  .back-to-top:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: var(--color-accent-glow);
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+
+  .copyright {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  .copyright a {
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .copyright a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+
+    .back-to-top {
+      align-self: flex-end;
+    }
+  }
+</style>

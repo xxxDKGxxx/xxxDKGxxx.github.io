@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import SkillsGrid from '../components/SkillsGrid.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Footer from '../components/Footer.astro';
+import { projects, featuredProjects } from '../data/projects';
+---
+
+<BaseLayout
+  title="xxxDKGxxx — Portfolio"
+  description="CS student at Warsaw University of Technology, passionate about machine learning, software engineering, and systems programming."
+>
+  <Header />
+
+  <main id="main">
+
+    <!-- ── Hero ─────────────────────────────────────────── -->
+    <Hero />
+
+    <!-- ── About ─────────────────────────────────────────── -->
+    <About />
+
+    <!-- ── Projects ──────────────────────────────────────── -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+
+        <!-- Featured -->
+        <p class="section-label">Highlighted work</p>
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="featured-grid">
+          {featuredProjects.map((project) => (
+            <FeaturedProject
+              name={project.name}
+              description={project.description}
+              tags={project.tags}
+              url={project.url}
+              highlights={project.highlights ?? []}
+              language={project.language}
+              isWip={project.isWip}
+              wipLabel={project.wipLabel}
+            />
+          ))}
+        </div>
+
+        <!-- All projects -->
+        <div class="all-projects-header">
+          <h2 class="all-projects-title">All Projects</h2>
+          <p class="all-projects-count">
+            {projects.length} projects
+          </p>
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by language">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Python">Python</button>
+          <button class="filter-btn" data-filter="C#">C#</button>
+          <button class="filter-btn" data-filter="C++">C++</button>
+          <button class="filter-btn" data-filter="Rust">Rust</button>
+          <button class="filter-btn" data-filter="Scala">Scala</button>
+          <button class="filter-btn" data-filter="Java">Java</button>
+          <button class="filter-btn" data-filter="Jupyter">Jupyter</button>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="projects-grid" id="projects-grid">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Skills ─────────────────────────────────────────── -->
+    <SkillsGrid />
+
+  </main>
+
+  <!-- ── Footer / Contact ──────────────────────────────── -->
+  <Footer />
+
+</BaseLayout>
+
+<!-- ── Filter script ─────────────────────────────────────── -->
+<script>
+  function initFilters() {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards      = document.querySelectorAll<HTMLElement>('.project-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = (btn.dataset.filter ?? 'all').toLowerCase();
+
+        // Update active button state
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        // Filter cards
+        cards.forEach((card) => {
+          const lang = (card.dataset.language ?? '').toLowerCase();
+          if (filter === 'all' || lang === filter) {
+            card.removeAttribute('hidden');
+            card.style.display = 'flex';
+          } else {
+            card.setAttribute('hidden', '');
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+    });
+  }
+
+  // Run on initial load and page transitions
+  initFilters();
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
+<style>
+  /* Projects section */
+  .projects-section {
+    background: var(--color-bg);
+  }
+
+  /* Featured grid — 2 columns on large screens */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-20);
+  }
+
+  /* All projects sub-header */
+  .all-projects-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .all-projects-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .all-projects-count {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+  }
+
+  .filter-btn {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-glow);
+  }
+
+  .filter-btn.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+  }
+
+  /* Projects card grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* Hide card when filtered out */
+  .project-card[hidden] {
+    display: none;
+  }
+</style>

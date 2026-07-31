@@ -1,0 +1,170 @@
+---
+// Hero section — full-viewport landing with name, tagline, CTA buttons
+---
+
+<section id="hero" class="hero">
+  <!-- Subtle grid background -->
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <p class="section-label">Available for opportunities</p>
+
+    <h1 class="hero-title">
+      <!-- TODO: Replace with your real name -->
+      Hi, I'm <span class="accent">Dominik Zieliński</span>
+    </h1>
+
+    <p class="hero-tagline">
+      CS Student at Warsaw University of Technology
+      <span class="separator" aria-hidden="true"> · </span>
+      ML &amp; Software Engineering
+    </p>
+
+    <p class="hero-description">
+      I build things — from reinforcement learning agents and audio DSP tools
+      to .NET applications and systems software. Studying at WUT MINI, always
+      learning, always shipping.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">
+        <!-- Arrow down icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        View My Projects
+      </a>
+      <a
+        href="https://github.com/xxxDKGxxx"
+        class="btn btn-outline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <!-- GitHub icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.2 22 16.447 22 12.021 22 6.484 17.522 2 12 2Z"/>
+        </svg>
+        GitHub Profile
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-dot"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* Subtle dot-grid background */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      var(--color-border) 1px,
+      transparent 1px
+    );
+    background-size: 32px 32px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Radial fade on top of the grid */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 50%,
+      transparent 30%,
+      var(--color-bg) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-24);
+    max-width: 760px;
+  }
+
+  .hero-title {
+    margin-block: var(--space-4) var(--space-6);
+    color: var(--color-text);
+  }
+
+  .accent {
+    color: var(--color-accent);
+    background: linear-gradient(135deg, var(--color-accent), #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--color-text-muted);
+    font-weight: 500;
+    max-width: none;
+    margin-bottom: var(--space-6);
+  }
+
+  .separator {
+    color: var(--color-accent);
+    margin-inline: var(--space-1);
+  }
+
+  .hero-description {
+    font-size: 1.0625rem;
+    margin-bottom: var(--space-10);
+    color: var(--color-text-muted);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    margin-top: var(--space-16);
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .scroll-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-content {
+      padding-block: var(--space-20);
+    }
+
+    .hero-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
